@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="de-CH"><head><meta charset="utf-8"><title>Einladung in den Haushalt</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex"><meta name="referrer" content="no-referrer"><meta name="description" content="Einladung zum gemeinsamen Einkaufszettel und Vorrat im Kochbuch."><meta name="theme-color" content="#F4F2F7"><link rel="icon" href="../icon-192.png">
+<style>
+@font-face{font-family:Titel;src:url(../serif.woff2) format("woff2");font-weight:400 900;font-display:swap}@font-face{font-family:Text;src:url(../text.woff2) format("woff2");font-weight:300 900;font-display:swap}
+:root{--aub:#3B1D4E;--auf:#fff;--rand:#5A2A6E;--bg:#F4F2F7;--karte:#fff;--ink:#2A1638;--leise:#6A5A78;--lin:#E2DAEA;--hell:#E9E0F0}
+@media(prefers-color-scheme:dark){:root{--aub:#D9B8EE;--auf:#22102E;--rand:#C9A0E4;--bg:#17101E;--karte:#231A2B;--ink:#F4EDF9;--leise:#B7A7C4;--lin:#3B2D47;--hell:#33263E}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:500 18px/1.45 Text,system-ui,sans-serif;padding:calc(28px + env(safe-area-inset-top)) 20px calc(28px + env(safe-area-inset-bottom))}main{max-width:440px;margin:0 auto}img{width:72px;height:72px;border-radius:17px;display:block}h1{font:700 33px/1.12 Titel,Georgia,serif;margin:20px 0 8px;text-wrap:balance}p{margin:0 0 16px;color:var(--leise)}
+.b{display:flex;align-items:center;justify-content:center;width:100%;min-height:54px;padding:12px 18px;border:0;border-radius:18px;background:var(--aub);color:var(--auf);font:700 18px/1.25 Text,system-ui,sans-serif;text-decoration:none;text-align:center;margin-top:12px;cursor:pointer}.b.a{background:var(--hell);color:var(--ink)}.b:focus-visible{outline:3px solid var(--rand);outline-offset:3px}small{display:block;font-size:16px;color:var(--leise);margin:8px 2px 0}
+ol{list-style:none;margin:20px 0 0;padding:0;counter-reset:n}li{counter-increment:n;position:relative;padding:0 0 22px 48px}li:before{content:counter(n);position:absolute;left:0;top:-2px;width:34px;height:34px;border-radius:50%;background:var(--hell);display:grid;place-items:center;font-weight:700}li b{display:block}li span{color:var(--leise);font-size:17px}[hidden]{display:none!important}
+</style></head><body><main><img src="../icon-192.png" alt="">
+<h1>Einladung in den Haushalt</h1><p id="t">Im Kochbuch bearbeitet ihr danach denselben Einkaufszettel, Vorrat und Wochenplan.</p>
+<section id="and" hidden><a class="b" id="app">In der Kochbuch-App öffnen</a><small>Wenn du die App auf dem Handy hast.</small><a class="b a w">Ohne App im Browser öffnen</a></section>
+<section id="ios" hidden><ol><li><b>Kopier die Einladung</b><button class="b" id="kop">Einladung kopieren</button></li><li><b>Hol das Kochbuch auf den Home-Bildschirm</b><span>Öffne es unten, dann «Teilen» und «Zum Home-Bildschirm». Hast du es schon dort, überspring das.</span><a class="b a" href="../">Kochbuch öffnen</a></li><li><b>Füg die Einladung dort ein</b><span>Öffne das Kochbuch vom Home-Bildschirm. Bei «Einkauf» auf die drei Punkte tippen, dann «Gemeinsam mit anderen», «Einladung annehmen» und «Aus der Zwischenablage».</span></li></ol><small>Der Umweg ist nötig, weil das iPhone Safari und die App auf dem Home-Bildschirm getrennt speichert.</small></section>
+<section id="pc" hidden><a class="b w">Kochbuch öffnen und beitreten</a></section>
+</main><script>
+(function(){var m=(location.hash.match(/^#([\w-]{22})$/)||[])[1],$=function(i){return document.getElementById(i)},ua=navigator.userAgent;if(!m){$('t').textContent='Dieser Link ist nicht vollständig. Lass dir die Einladung nochmals schicken.';return}
+var web=new URL('../',location.href).href+'#haus='+m;document.querySelectorAll('.w').forEach(function(a){a.href=web});
+if(/Android/.test(ua)){$('and').hidden=false;$('app').href='intent://'+location.host+location.pathname+'#Intent;scheme=https;package=ch.znacht.app;S.haus='+m+';S.browser_fallback_url='+encodeURIComponent(web)+';end'}
+else if(/iPhone|iPad|iPod/.test(ua)||navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1){$('ios').hidden=false;$('kop').onclick=function(){var b=this,ok=function(){b.textContent='Kopiert';setTimeout(function(){b.textContent='Einladung kopieren'},2500)},alt=function(){prompt('Kopier diesen Link:',location.href)};navigator.clipboard?navigator.clipboard.writeText(location.href).then(ok,alt):alt()}}
+else $('pc').hidden=false;addEventListener('hashchange',function(){location.reload()})})();
+</script></body></html>

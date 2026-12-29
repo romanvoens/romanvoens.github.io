@@ -157,7 +157,9 @@ const tag0 = () => { const d = new Date(); return new Date(d.getFullYear(), d.ge
 const iso = d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
 const heute = () => iso(new Date()), plus = n => { const d = tag0(); d.setDate(d.getDate() + n); return iso(d); };
 const tage = e => e ? Math.round((new Date(e + 'T12:00:00') - tag0()) / 864e5) : null;
-let uid = 0; const neuId = () => Date.now().toString(36) + (uid++).toString(36);
+let uid = 0; const neuId = () => Date.now().toString(36) + (uid++).toString(36) + Math.random().toString(36).slice(2, 5);
+/* Was von selbst auf den Zettel kommt, hat auf jedem Handy die gleiche Nummer. So steht es im gemeinsamen Haushalt nie doppelt */
+const festId = (L, id) => { let n = 1, x = id; while (L.some(y => y.id === x)) x = id + '-' + ++n; return x; };
 const FRISCH = o => o === 'k' || o === 'g';
 function haltbar(k, o, u) {
   const z = K[k]; if (!z) return o === 'k' ? plus(5) : o === 'g' ? plus(90) : null; if (o === 'g') return plus(z.tg || 90); const dose = u === 'Dose' || z.u === 'Dose' && u !== 'g';
@@ -305,8 +307,8 @@ function dazu(S, w) { const of = offen(S), z = of.znacht, dp = z.p - w[1], dk = 
 /* ---------- Einkaufszettel ---------- */
 const kaufMenge = i => i.u === 'g' ? Math.max(i.k ? form(i.k, i.o).pk : 200, i.min - i.q) : Math.max(1, Math.ceil(i.min - zahl(i)), i.k && PACK[i.k] && i.u !== 'dl' ? (i.min > 1 ? 1 : 1) : 1) * (i.u === 'dl' ? 2 : 1);
 function abgleich(S) { // hält «immer zu Hause» und den Zettel gleich, gibt neu Dazugekommenes zurück
-  const neu = []; S.v.forEach(i => { const e = S.z.find(x => x.vid === i.id); if (knapp(i, S.v)) { if (!e && !(i.pause)) { S.z.push({ id: neuId(), vid: i.id, k: i.k, n: i.n, q: kaufMenge(i), u: i.u, g: i.g, o: i.o, src: 'auto', st: 0 }); neu.push(i); } } else { if (e && e.src === 'auto') S.z.splice(S.z.indexOf(e), 1); i.pause = 0; } });
-  Object.keys(K).forEach(k => { if (K[k].o !== 'b') return; const e = S.z.find(x => x.k === k && x.src === 'basis'); if (S.b[k] === 0 && !e && !(S.bp || {})[k]) S.z.push({ id: neuId(), k, n: K[k].n, q: 1, u: '-', o: 'b', src: 'basis', st: 0 }); if (S.b[k] !== 0 && e) S.z.splice(S.z.indexOf(e), 1); }); S.z = S.z.filter(x => !x.vid || S.v.some(i => i.id === x.vid)); return neu;
+  const neu = []; S.v.forEach(i => { const e = S.z.find(x => x.vid === i.id); if (knapp(i, S.v)) { if (!e && !(i.pause)) { S.z.push({ id: festId(S.z, 'a-' + i.id), vid: i.id, k: i.k, n: i.n, q: kaufMenge(i), u: i.u, g: i.g, o: i.o, src: 'auto', st: 0 }); neu.push(i); } } else { if (e && e.src === 'auto') S.z.splice(S.z.indexOf(e), 1); i.pause = 0; } });
+  Object.keys(K).forEach(k => { if (K[k].o !== 'b') return; const e = S.z.find(x => x.k === k && x.src === 'basis'); if (S.b[k] === 0 && !e && !(S.bp || {})[k]) S.z.push({ id: festId(S.z, 'b-' + k), k, n: K[k].n, q: 1, u: '-', o: 'b', src: 'basis', st: 0 }); if (S.b[k] !== 0 && e) S.z.splice(S.z.indexOf(e), 1); }); S.z = S.z.filter(x => !x.vid || S.v.some(i => i.id === x.vid)); return neu;
 }
 const ortVon = (S, k, n) => (S.ort || {})[nk(k, n)] || (k ? K[k].o : 'v');
 function aufZettel(S, z, von, o) { // Rezeptzutat, die fehlt. o: tiefgekühlt oder als Konserve, sonst wie gemerkt
